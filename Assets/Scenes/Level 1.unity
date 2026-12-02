@@ -844,10 +844,17 @@ BoxCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
 <<<<<<< HEAD
+<<<<<<< HEAD
   m_Offset: {x: 1.3214316, y: 0}
 =======
   m_Offset: {x: 0.64284825, y: 0}
 >>>>>>> 4ab08ae (fix: fix collision in level 1)
+=======
+  m_Offset: {x: 0.64284825, y: 0}
+=======
+  m_Offset: {x: 1.3214316, y: 0}
+>>>>>>> 09e1aad (feat: add blackscreen to menu)
+>>>>>>> e4fd5c9 (feat: add blackscreen to menu)
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -858,10 +865,17 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
 <<<<<<< HEAD
+<<<<<<< HEAD
   m_Size: {x: 6.6665125, y: 1}
 =======
   m_Size: {x: 5.3093457, y: 1}
 >>>>>>> 4ab08ae (fix: fix collision in level 1)
+=======
+  m_Size: {x: 5.3093457, y: 1}
+=======
+  m_Size: {x: 6.6665125, y: 1}
+>>>>>>> 09e1aad (feat: add blackscreen to menu)
+>>>>>>> e4fd5c9 (feat: add blackscreen to menu)
   m_EdgeRadius: 0
 --- !u!1 &410087039
 GameObject:

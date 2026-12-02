@@ -153,7 +153,11 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
+<<<<<<< HEAD
   m_AnchoredPosition: {x: 37.57605, y: -10.156982}
+=======
+  m_AnchoredPosition: {x: 37.57605, y: -10.157013}
+>>>>>>> e4fd5c9 (feat: add blackscreen to menu)
   m_SizeDelta: {x: 75.151, y: 88.038}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &136656130
@@ -1060,6 +1064,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 887163414}
   m_CullTransparentMesh: 1
+<<<<<<< HEAD
 --- !u!1 &1030512890
 GameObject:
   m_ObjectHideFlags: 0
@@ -1233,6 +1238,8 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+=======
+>>>>>>> e4fd5c9 (feat: add blackscreen to menu)
 --- !u!1 &1136537238
 GameObject:
   m_ObjectHideFlags: 0
@@ -1985,7 +1992,11 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
+<<<<<<< HEAD
   m_AnchoredPosition: {x: -3, y: -5}
+=======
+  m_AnchoredPosition: {x: -3, y: -5.0000305}
+>>>>>>> e4fd5c9 (feat: add blackscreen to menu)
   m_SizeDelta: {x: -2036, y: -877}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1730488633
