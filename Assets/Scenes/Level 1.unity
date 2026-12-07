@@ -177,7 +177,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -3956635806641734028, guid: fa644c9b32f6a7d4c8560e3b74bc2a38, type: 3}
+  m_Sprite: {fileID: -6711618036533093958, guid: cca08669384f2d74f9775431b6d878e0, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -594,7 +594,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.57197857, y: -0.077385366}
+  m_Offset: {x: -0.5854373, y: -0.08972293}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -604,7 +604,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.2826252, y: 0.84522927}
+  m_Size: {x: 1.1794386, y: 0.82055414}
   m_EdgeRadius: 0
 --- !u!114 &381115233
 MonoBehaviour:
@@ -1062,7 +1062,7 @@ SpriteRenderer:
   m_Size: {x: 5.933228, y: 4}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
 --- !u!4 &545063428
@@ -2050,7 +2050,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 300, y: -179.99998}
+  m_AnchoredPosition: {x: 231, y: -144}
   m_SizeDelta: {x: 250, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1405311880

@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: fa644c9b32f6a7d4c8560e3b74bc2a38
+guid: cca08669384f2d74f9775431b6d878e0
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -3956635806641734028
-    second: water background_0
+      213: -6711618036533093958
+    second: water background 1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,7 +115,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: water background_0
+      name: water background 1_0
       rect:
         serializedVersion: 2
         x: 0
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 47e378f62b43719c0800000000000000
-      internalID: -3956635806641734028
+      spriteID: ab9175894fa8bd2a0800000000000000
+      internalID: -6711618036533093958
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      water background_0: -3956635806641734028
+      water background 1_0: -6711618036533093958
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 18d37dc63713d1148917546d0692662f
+guid: a651b4d0f13d30f439ff0e72ba6ed982
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -9123630557499238320
-    second: timeflapborder_0
+      213: -5687214415935124072
+    second: Menu_backround 1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -98,11 +98,24 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: timeflapborder_0
+      name: Menu_backround 1_0
       rect:
         serializedVersion: 2
         x: 0
@@ -117,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 058db56d85a526180800000000000000
-      internalID: -9123630557499238320
+      spriteID: 89dc4b0fe94f211b0800000000000000
+      internalID: -5687214415935124072
       vertices: []
       indices: 
       edges: []
@@ -137,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      timeflapborder_0: -9123630557499238320
+      Menu_backround 1_0: -5687214415935124072
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
