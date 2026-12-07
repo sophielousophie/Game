@@ -26,6 +26,13 @@ public class FishDead : MonoBehaviour
     private void Die()
     {
         isDead = true;
+        TimeFlapController timeFlap =
+        FindAnyObjectByType<TimeFlapController>();
+
+        if (timeFlap != null)
+        {
+            timeFlap.enabled = false;
+        }
 
         GetComponent<AudioSource>().Play();
         GetComponent<BoxCollider2D>().enabled = false;

@@ -1,16 +1,17 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 public class MoveLeft : MonoBehaviour
 {
     [SerializeField] int speed = 5;
     [SerializeField] float range = 1.5f;
 
+    private Rigidbody2D rb;
+
     void Start()
     {
-        Rigidbody2D rb = GetComponent<Rigidbody2D>();
-        rb.linearVelocity = Vector2.left * speed;
+        rb = GetComponent<Rigidbody2D>();
+
+        UpdateSpeed();
 
         float randomY = Random.Range(-range, range);
 
@@ -19,7 +20,22 @@ public class MoveLeft : MonoBehaviour
             transform.position.y + randomY,
             transform.position.z
         );
+    }
 
+    void FixedUpdate()
+    {
+        // Do not restart obstacles stopped by Game Over.
+        if (rb.linearVelocity.x == 0f)
+            return;
+
+        UpdateSpeed();
+    }
+
+    private void UpdateSpeed()
+    {
+        rb.linearVelocity = Vector2.left
+            * speed
+            * TimeFlapController.WorldSpeedMultiplier;
     }
 
     public void DestroyPipes()
