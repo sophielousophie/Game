@@ -5,16 +5,7 @@ using TMPro;
 [RequireComponent(typeof(AudioSource))]
 public class FishDead : MonoBehaviour
 {
-<<<<<<< HEAD
-<<<<<<< HEAD
     public bool isDead = false;
-=======
-    public  bool isDead = false;
->>>>>>> 4ab08ae (fix: fix collision in level 1)
-=======
-
-    public bool isDead = false;
->>>>>>> e4fd5c9 (feat: add blackscreen to menu)
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
