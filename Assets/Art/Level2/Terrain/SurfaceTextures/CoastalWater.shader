@@ -9,6 +9,12 @@ Shader "Ponyo/Level2/CoastalWater"
         _WaveTileSize ("Wave tile width", Float) = 18
         _ShoreBounds ("Shore center and half size (XZ)", Vector) = (42.85, 0.65, 39.55, 2.05)
         _FoamColor ("Shore foam", Color) = (0.79, 0.94, 0.91, 1)
+        _WaterTint ("Water tint", Color) = (0.16, 0.50, 0.55, 1)
+        _TintStrength ("Water tint strength", Range(0, 0.4)) = 0.10
+        _Brightness ("Water brightness", Range(0.5, 2)) = 1.12
+        _BackgroundVariation ("Background wave variation", Range(0, 1)) = 0.88
+        _BackgroundRange ("Background blend start/end (world Z)", Vector) = (5, 24, 0, 0)
+        _BackgroundWarp ("Background current distortion", Range(0, 0.5)) = 0.28
     }
     SubShader
     {
@@ -32,7 +38,13 @@ Shader "Ponyo/Level2/CoastalWater"
                 float _WaveTileSize;
                 float4 _ShoreBounds;
                 half4 _FoamColor;
+                half4 _WaterTint;
+                float _TintStrength;
+                float _Brightness;
                 float _ReflectionRotation;
+                float _BackgroundVariation;
+                float4 _BackgroundRange;
+                float _BackgroundWarp;
             CBUFFER_END
             struct Varyings
             {
@@ -45,15 +57,61 @@ Shader "Ponyo/Level2/CoastalWater"
                 float2 edge = abs(xz - _ShoreBounds.xy) - _ShoreBounds.zw;
                 return length(max(edge, 0)) + min(max(edge.x, edge.y), 0);
             }
-            float WaveSample(float2 xz)
+            float WaveNoise(float2 p)
             {
-                float2 uv = xz / max(_WaveTileSize, 0.1);
-                float frame = frac(_Time.y / 16.6666667) * 127;
+                float2 cell = floor(p);
+                float2 f = frac(p);
+                f = f * f * (3 - 2 * f);
+                float4 hash = frac(float4(dot(cell, float2(127.1, 311.7)),
+                    dot(cell + float2(1, 0), float2(127.1, 311.7)),
+                    dot(cell + float2(0, 1), float2(127.1, 311.7)),
+                    dot(cell + 1, float2(127.1, 311.7))) * 0.1031);
+                hash *= hash + 33.33;
+                hash = frac(hash * (hash + 17.17));
+                return lerp(lerp(hash.x, hash.y, f.x), lerp(hash.z, hash.w, f.x), f.y);
+            }
+            float ModelWave(float2 uv, float clock)
+            {
+                float frame = frac(clock) * 127;
                 float first = floor(frame);
                 float a = SAMPLE_TEXTURE2D_ARRAY_LOD(_WaveMotion, sampler_WaveMotion, uv, first, 0).r;
                 float b = SAMPLE_TEXTURE2D_ARRAY_LOD(_WaveMotion, sampler_WaveMotion, uv, first + 1, 0).r;
+                return lerp(a, b, frac(frame));
+            }
+            float WaveSample(float2 xz)
+            {
+                float2 uv = xz / max(_WaveTileSize, 0.1);
+                float clock = _Time.y / 16.6666667;
+                float variation = _BackgroundVariation * smoothstep(_BackgroundRange.x,
+                    max(_BackgroundRange.x + .01, _BackgroundRange.y), xz.y);
+                float wave;
+                [branch] if (variation <= 0.0001)
+                {
+                    // Keep the supplied animation exactly as it was in front of
+                    // the path and in the pond. No extra texture reads here.
+                    wave = ModelWave(uv, clock);
+                }
+                else
+                {
+                    // Continuous world-space currents: no random per-tile offsets
+                    // that would introduce seams between neighbouring sea meshes.
+                    float currentA = WaveNoise(xz * .055 + float2(_Time.y * .009, .37));
+                    float currentB = WaveNoise(xz * .043 + float2(9.2, -_Time.y * .007));
+                    float2 warp = (float2(currentA, currentB) - .5) * _BackgroundWarp * variation;
+                    float primary = ModelWave(uv + warp,
+                        clock * lerp(1, .93, variation) + currentA * .38 * variation);
+                    // Cross swell at a different angle, wavelength, drift and
+                    // animation phase breaks the long parallel repeated ribbons.
+                    float2 crossUV = float2(.8 * uv.x - .6 * uv.y, .6 * uv.x + .8 * uv.y)
+                        * 1.73 + float2(.37, .19) + float2(-.009, .006) * _Time.y;
+                    float crossWave = ModelWave(crossUV, clock * .71 + .31 + currentB * .29);
+                    wave = lerp(primary, crossWave, variation * lerp(.30, .52, currentA));
+                    // Quiet and more active patches, bounded by the existing
+                    // wave height so the sea framing safety margin remains valid.
+                    wave *= lerp(1, lerp(.80, 1, currentB), variation);
+                }
                 float attenuation = lerp(0.035, 1, smoothstep(0.08, 2.4, ShoreDistance(xz)));
-                return lerp(a, b, frac(frame)) * _WaveHeight * attenuation;
+                return wave * _WaveHeight * attenuation;
             }
             Varyings Vert(float3 positionOS : POSITION)
             {
@@ -85,6 +143,7 @@ Shader "Ponyo/Level2/CoastalWater"
                 half3 halfDirection = SafeNormalize(view + sun.direction);
                 half sparkle = pow(saturate(dot(normal, halfDirection)), 180) * 0.85;
                 sea += sun.color * sparkle;
+                sea = lerp(sea, _WaterTint.rgb, _TintStrength) * _Brightness;
 
                 float shore = ShoreDistance(xz);
                 float ripple = 0.025 * sin(xz.x * 4.1 + xz.y * 5.7 - _Time.y * 1.1)

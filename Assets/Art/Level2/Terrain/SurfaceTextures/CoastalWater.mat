@@ -37,16 +37,22 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _BackgroundVariation: 0.88
+    - _BackgroundWarp: 0.28
+    - _Brightness: 1.22
     - _ReflectionRotation: 115
     - _RippleAmplitude: 0.16
     - _RippleSpeed: 0.75
     - _TextureStrength: 0.68
+    - _TintStrength: 0.1
     - _WaveHeight: 0.32
     - _WaveTileSize: 18
     m_Colors:
+    - _BackgroundRange: {r: 5, g: 24, b: 0, a: 0}
     - _FoamColor: {r: 0.78999996, g: 0.94, b: 0.91, a: 1}
     - _ShoreBounds: {r: 42.8475, g: 0.65, b: 39.5525, a: 2.05}
     - _TileSize: {r: 5, g: 9, b: 0, a: 0}
     - _WaterColor: {r: 0.14999998, g: 0.62, b: 0.78, a: 1}
+    - _WaterTint: {r: 0.16, g: 0.5, b: 0.55, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
