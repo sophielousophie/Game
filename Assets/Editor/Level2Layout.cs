@@ -46,6 +46,12 @@ public sealed class Level2Layout : ScriptableObject
     [Min(0.1f)] public float flatCameraSize = 4.5f;
     public Vector2 flatCameraFollowOffset = new(4.35f, 3.44f);
 
+    [Header("Display 3 - strict 2D side view")]
+    public bool sideCameraEnabled = true;
+    public Vector3 sideCameraPosition = new(7f, 3.8f, -40f);
+    [Min(.1f)] public float sideCameraSize = 5.117222f;
+    public Vector2 sideCameraFollowOffset = new(3.35f, 3.24f);
+
     public float TotalDistance => playerSpeed * duration;
     public float RunSpeed => playerSpeed * runSpeedMultiplier;
 }

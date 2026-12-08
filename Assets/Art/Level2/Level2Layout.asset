@@ -4077,7 +4077,7 @@ MonoBehaviour:
   flatCameraRotation: {x: 4, y: 0, z: 0}
   flatCameraSize: 5.1172223
   flatCameraFollowOffset: {x: 3.2963486, y: 2.3205516}
-  sideCameraEnabled: 0
+  sideCameraEnabled: 1
   sideCameraPosition: {x: 7.6131716, y: 3.8589623, z: -40}
   sideCameraSize: 4.753864
   sideCameraFollowOffset: {x: 3.9631715, y: 3.2969623}

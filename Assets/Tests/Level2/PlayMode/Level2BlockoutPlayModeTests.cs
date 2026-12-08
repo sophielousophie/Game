@@ -34,11 +34,27 @@ public sealed class Level2BlockoutPlayModeTests
         Assert.That(body.linearVelocity,Is.EqualTo(Vector2.zero));
     }
     [UnityTest]
+    public IEnumerator Display3IsStrictly2DAndExistingDisplaysRemainAvailable()
+    {
+        yield return OpenLevel();
+        var side=GameObject.Find("Camera_2D_Display3").GetComponent<Camera>();
+        var flat=GameObject.Find("Camera_Flat_Display2").GetComponent<Camera>();
+        Assert.That(side.targetDisplay,Is.EqualTo(2));Assert.That(side.orthographic,Is.True);
+        Assert.That(Quaternion.Angle(side.transform.rotation,Quaternion.identity),Is.LessThan(.001f));
+        Assert.That(side.GetComponent<AudioListener>(),Is.Null);
+        Assert.That(side.GetComponent<KeepSeaInFrame>(),Is.Null);
+        Assert.That(flat.targetDisplay,Is.EqualTo(1));Assert.That(Camera.main.targetDisplay,Is.Zero);
+        Vector3 p=side.transform.position;
+        Vector3 a=side.WorldToViewportPoint(new Vector3(p.x,p.y,0));
+        Vector3 b=side.WorldToViewportPoint(new Vector3(p.x,p.y,80));
+        Assert.That(Vector2.Distance(a,b),Is.LessThan(.0001f),"Depth must not change screen position in the 2D view.");
+    }
+    [UnityTest]
     public IEnumerator IslandsStayAnchoredAsCameraFollowsPlayer()
     {
         yield return OpenLevel();
         var island=GameObject.Find("CoastIsland_WestHeadland").transform;Vector3 origin=island.position;
-        var camera=GameObject.Find("Camera_Flat_Display2").transform;float x=camera.position.x;
+        var camera=GameObject.Find("Camera_2D_Display3").transform;float x=camera.position.x;
         for(int i=0;i<120;i++) yield return new WaitForFixedUpdate();
         Assert.That(island.position,Is.EqualTo(origin));Assert.That(camera.position.x,Is.GreaterThanOrEqualTo(x));
     }

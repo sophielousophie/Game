@@ -261,6 +261,7 @@ public static class Level2Builder
         follow.FindProperty("minimumX").floatValue = 5.3f;
         follow.ApplyModifiedPropertiesWithoutUndo();
         Level2FlatCameraEditor.Build(parent, player, layout, camera);
+        Level2SideCameraEditor.Build(parent, player, layout, camera);
     }
 
     private static void BuildWeather(Transform parent, Level2Layout layout)
