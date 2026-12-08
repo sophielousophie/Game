@@ -64,7 +64,11 @@ internal static class Level2SideCameraEditor
         follow.FindProperty("target").objectReferenceValue=player;
         follow.FindProperty("offset").vector2Value=layout.sideCameraFollowOffset;
         follow.FindProperty("minimumX").floatValue=go.transform.position.x;
+        float ceiling=Level2SectionOne.SeaSurfaceY+camera.orthographicSize*(1-2*layout.sideCameraWaterBand);
+        follow.FindProperty("limitVerticalPosition").boolValue=true;
+        follow.FindProperty("maximumY").floatValue=ceiling;
         follow.ApplyModifiedPropertiesWithoutUndo();
+        Vector3 position=go.transform.position;position.y=Mathf.Min(position.y,ceiling);go.transform.position=position;
         return camera;
     }
 }

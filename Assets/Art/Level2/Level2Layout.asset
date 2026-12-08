@@ -4081,3 +4081,4 @@ MonoBehaviour:
   sideCameraPosition: {x: 7.6131716, y: 3.8589623, z: -40}
   sideCameraSize: 4.753864
   sideCameraFollowOffset: {x: 3.9631715, y: 3.2969623}
+  sideCameraWaterBand: 0.08

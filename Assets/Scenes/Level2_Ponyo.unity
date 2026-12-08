@@ -11121,6 +11121,7 @@ GameObject:
   m_Component:
   - component: {fileID: 538882077}
   - component: {fileID: 538882078}
+  - component: {fileID: 538882079}
   m_Layer: 0
   m_Name: Directional Light
   m_TagString: Untagged
@@ -11208,6 +11209,35 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!114 &538882079
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 538882076}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1001 &541175672
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17294,6 +17324,8 @@ MonoBehaviour:
   offset: {x: 4.65, y: 1.95}
   smoothTime: 0.18
   minimumX: 5.3
+  limitVerticalPosition: 0
+  maximumY: 4
 --- !u!20 &813886935
 Camera:
   m_ObjectHideFlags: 0
@@ -24644,7 +24676,7 @@ Transform:
   m_GameObject: {fileID: 1189765601}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 7.6131716, y: 3.8589623, z: -40}
+  m_LocalPosition: {x: 7.6131716, y: 3.7532458, z: -40}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -24666,6 +24698,8 @@ MonoBehaviour:
   offset: {x: 3.9631715, y: 3.2969623}
   smoothTime: 0.18
   minimumX: 7.6131716
+  limitVerticalPosition: 1
+  maximumY: 3.7532458
 --- !u!20 &1189765604
 Camera:
   m_ObjectHideFlags: 0
@@ -32548,6 +32582,8 @@ MonoBehaviour:
   offset: {x: 3.2963486, y: 2.3205516}
   smoothTime: 0.18
   minimumX: 6.9463487
+  limitVerticalPosition: 0
+  maximumY: 4
 --- !u!20 &1535244474
 Camera:
   m_ObjectHideFlags: 0

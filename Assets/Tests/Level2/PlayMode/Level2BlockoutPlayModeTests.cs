@@ -50,6 +50,22 @@ public sealed class Level2BlockoutPlayModeTests
         Assert.That(Vector2.Distance(a,b),Is.LessThan(.0001f),"Depth must not change screen position in the 2D view.");
     }
     [UnityTest]
+    public IEnumerator Display3KeepsSeaVisibleDuringClimbAndJump()
+    {
+        yield return OpenLevel();
+        var camera=GameObject.Find("Camera_2D_Display3").GetComponent<Camera>();
+        var player=Object.FindAnyObjectByType<PonyoMovement2D>();
+        bool jumped=false;
+        for(int i=0;i<130;i++)
+        {
+            yield return new WaitForFixedUpdate();
+            float sea=camera.WorldToViewportPoint(new Vector3(player.transform.position.x,-.24f,0)).y;
+            Assert.That(sea,Is.InRange(.065f,.15f),"A small band of sea must remain visible below the coastline.");
+            if(!jumped && player.transform.position.x>10f) {player.Bounce(6f);jumped=true;}
+        }
+        Assert.That(jumped,Is.True);
+    }
+    [UnityTest]
     public IEnumerator IslandsStayAnchoredAsCameraFollowsPlayer()
     {
         yield return OpenLevel();

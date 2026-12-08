@@ -51,6 +51,7 @@ public sealed class Level2Layout : ScriptableObject
     public Vector3 sideCameraPosition = new(7f, 3.8f, -40f);
     [Min(.1f)] public float sideCameraSize = 5.117222f;
     public Vector2 sideCameraFollowOffset = new(3.35f, 3.24f);
+    [Range(.02f,.2f)] public float sideCameraWaterBand = .08f;
 
     public float TotalDistance => playerSpeed * duration;
     public float RunSpeed => playerSpeed * runSpeedMultiplier;
