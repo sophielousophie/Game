@@ -124,6 +124,7 @@ internal static partial class Level2SectionOne
         {
             Level2CoastalFronts.AddSoil(contents.prefabContentsRoot.transform);
         }
+        AddCoastalHazards(layout);
         Level2CoastalWater.ConfigureShoreline(layout);
         EditorUtility.SetDirty(layout);
         AssetDatabase.SaveAssets();

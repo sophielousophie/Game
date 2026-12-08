@@ -130,6 +130,7 @@ public static class Level2Builder
             Transform player = BuildPlayer(Get(Group.Gameplay), checkpoint, layout);
             player.localPosition = playerSpawn;
             BuildCamera(Get(Group.Gameplay), player, layout);
+            Level2IntroEditor.Build(Get(Group.Gameplay), player, layout);
             BuildWeather(Get(Group.Gameplay), layout);
 
             Undo.RegisterCreatedObjectUndo(generated, BuildLabel);
@@ -220,7 +221,16 @@ public static class Level2Builder
         body.gravityScale = 3f;
         body.interpolation = RigidbodyInterpolation2D.Interpolate;
         body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
-        player.gameObject.AddComponent<CapsuleCollider2D>().size = new Vector2(0.75f, 1.15f);
+        CapsuleCollider2D collider = player.gameObject.AddComponent<CapsuleCollider2D>();
+        collider.size = new Vector2(0.75f, 1.15f);
+        const string movementMaterialPath = "Assets/Art/Level2/Generated/PlayerMovement.physicsMaterial2D";
+        PhysicsMaterial2D movementMaterial = AssetDatabase.LoadAssetAtPath<PhysicsMaterial2D>(movementMaterialPath);
+        if (movementMaterial == null)
+        {
+            movementMaterial = new PhysicsMaterial2D("PlayerMovement") { friction = 0f, bounciness = 0f };
+            AssetDatabase.CreateAsset(movementMaterial, movementMaterialPath);
+        }
+        collider.sharedMaterial = movementMaterial;
         Transform probe = Child(player, "GroundProbe");
         probe.localPosition = new Vector3(0f, -0.65f, 0f);
 
@@ -244,12 +254,13 @@ public static class Level2Builder
         Camera camera = rig.gameObject.AddComponent<Camera>();
         camera.fieldOfView = Level2SectionOne.CameraFieldOfView(layout.cameraZoom);
         camera.clearFlags = CameraClearFlags.Skybox;
-        camera.farClipPlane = 100f;
+        camera.farClipPlane = 250f;
         var follow = new SerializedObject(rig.gameObject.AddComponent<CameraFollow2D>());
         follow.FindProperty("target").objectReferenceValue = player;
         follow.FindProperty("offset").vector2Value = new Vector2(4.65f, 1.95f);
         follow.FindProperty("minimumX").floatValue = 5.3f;
         follow.ApplyModifiedPropertiesWithoutUndo();
+        Level2FlatCameraEditor.Build(parent, player, layout, camera);
     }
 
     private static void BuildWeather(Transform parent, Level2Layout layout)

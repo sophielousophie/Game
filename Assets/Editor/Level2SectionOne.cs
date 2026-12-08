@@ -58,8 +58,13 @@ internal static partial class Level2SectionOne
         CreateObstacles(beach);
         CreateNearDecor(beach);
         CreateWater(beach);
+        AddLighthouse(beach);
         CreateCoastalDressing(beach);
+        ApplyBackgroundIslandPalette();
+        AddSteppeCliffs(beach);
         AddRoadTransition(beach);
+        AddCoastalHazards(layout);
+        ApplyNaturalCoast(layout);
         Add(beach, Group.Checkpoints, "Checkpoint_S1_End", Prefab("Checkpoint", root =>
         {
             Trigger(root, new Vector2(0.4f, 8f), new Vector2(0f, 2f));
@@ -193,21 +198,24 @@ internal static partial class Level2SectionOne
         GameObject buoy = ModelPrefab("Buoy", Watercraft, "buoy", new Vector3(0.75f, 1.1f, 0.75f), 0f);
         float waterY = SeaTileOriginY(water);
         float rocksY = SeaTileOriginY(waterRocks);
-        for (int row = 0; row < 5; row++)
+        for (int row = 0; row < 22; row++)
         {
             Group group = row < 2 ? Group.Decor_Intermediaire : Group.Decor_Lointain;
             for (int tile = 0; tile < 17; tile++)
             {
                 GameObject prefab = row < 3 && (tile + row * 2) % 7 == 3 ? waterRocks : water;
                 float spacing = 8.15f;
-                Add(beach, group, $"Sea_{row}_{tile:00}", prefab, -31f + tile * spacing + (row % 2) * spacing * 0.5f,
-                    prefab == water ? waterY : rocksY, 4.5f + row * 6.2f);
+                float horizonWidth = 1f + Mathf.Max(0, row - 3) * 0.10f;
+                float tileX = -31f + tile * spacing + (row % 2) * spacing * 0.5f;
+                Add(beach, group, $"Sea_{row}_{tile:00}", prefab, 40f + (tileX - 40f) * horizonWidth,
+                    prefab == water ? waterY : rocksY, 4.5f + row * 6.2f,
+                    scale: new Vector3(horizonWidth, 1f, 1f));
             }
         }
 
         for (int row = 0; row < 2; row++)
         {
-            for (int tile = 0; tile < 12; tile++)
+            for (int tile = 0; tile < 15; tile++)
             {
                 Add(beach, Group.Decor_Proche, $"ShoreWater_{row}_{tile:00}", water, -10f + tile * 8.15f + row * 4.075f,
                     waterY, -8.1f + row * 6.2f);

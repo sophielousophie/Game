@@ -36,6 +36,16 @@ public sealed class Level2Layout : ScriptableObject
     public Material skybox;
     public Vector3 playerSpawn = new(0.65f, 0.12f, 0f);
 
+    [Header("Level 2 - water introduction")]
+    public Level2IntroSettings intro = new();
+
+    [Header("Display 2 - flat camera")]
+    public bool flatCameraEnabled;
+    public Vector3 flatCameraPosition = new(8f, 4f, -40f);
+    public Vector3 flatCameraRotation;
+    [Min(0.1f)] public float flatCameraSize = 4.5f;
+    public Vector2 flatCameraFollowOffset = new(4.35f, 3.44f);
+
     public float TotalDistance => playerSpeed * duration;
     public float RunSpeed => playerSpeed * runSpeedMultiplier;
 }
