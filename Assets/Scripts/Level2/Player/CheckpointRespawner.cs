@@ -10,6 +10,8 @@ public sealed class CheckpointRespawner : MonoBehaviour
     private PonyoMovement2D movement;
     private Rigidbody2D body;
     private bool respawning;
+    public bool IsRespawning => respawning;
+    public GameObject LastHazard { get; private set; }
 
     public void SetCheckpoint(Transform point) => checkpoint = point;
 
@@ -19,10 +21,12 @@ public sealed class CheckpointRespawner : MonoBehaviour
         body = GetComponent<Rigidbody2D>();
     }
 
-    public void Respawn()
+    public void Respawn(GameObject hazard = null)
     {
         if (!respawning)
         {
+            GetComponent<Level2IntroController>()?.CancelIntro();
+            LastHazard = hazard;
             StartCoroutine(RespawnRoutine());
         }
     }
@@ -34,6 +38,7 @@ public sealed class CheckpointRespawner : MonoBehaviour
         yield return new WaitForSeconds(respawnDelay);
         body.position = checkpoint != null ? checkpoint.position : Vector2.zero;
         body.linearVelocity = Vector2.zero;
+        movement.ResetForRespawn();
         movement.SetMovementEnabled(true);
         respawning = false;
     }

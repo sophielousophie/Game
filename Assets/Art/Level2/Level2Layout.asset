@@ -31,27 +31,9 @@ MonoBehaviour:
     - name: CoastalGround
       group: 0
       prefab: {fileID: 2508962085903694952, guid: ce4659250f24925428999391d39bd339, type: 3}
-      position: {x: 27.1, y: 1.5, z: 0}
+      position: {x: 45.600002, y: 1.5, z: 0}
       rotation: {x: 0, y: 0, z: 0}
-      scale: {x: 36.600002, y: 1, z: 1}
-    - name: Bubble_01_PLACEHOLDER
-      group: 4
-      prefab: {fileID: 8310112034366520398, guid: d3aa80e9340e1654584f6a7931ca9ced, type: 3}
-      position: {x: 33, y: 2.02, z: 0}
-      rotation: {x: 0, y: 0, z: 0}
-      scale: {x: 1, y: 1, z: 1}
-    - name: Puddle_01_PLACEHOLDER
-      group: 4
-      prefab: {fileID: 6114180490305463508, guid: be6279846b17d4c48848d95c63367cb3, type: 3}
-      position: {x: 52, y: 1.68, z: 0}
-      rotation: {x: 0, y: 0, z: 0}
-      scale: {x: 1, y: 1, z: 1}
-    - name: FishWave_01_PLACEHOLDER
-      group: 5
-      prefab: {fileID: 9158215080144770487, guid: 1c1f857b26d3f6542a82aa31f6c66c25, type: 3}
-      position: {x: 56.5, y: 2.05, z: 0}
-      rotation: {x: 0, y: 0, z: 0}
-      scale: {x: 1, y: 1, z: 1}
+      scale: {x: 73.6, y: 1, z: 1}
     - name: Bush_01
       group: 1
       prefab: {fileID: 7108282792246730040, guid: 585c3a77e40520e49a9f11d3a8ccdec0, type: 3}
@@ -1288,24 +1270,6 @@ MonoBehaviour:
       position: {x: 80.62, y: 1.5, z: 1.79}
       rotation: {x: 0, y: 611, z: 0}
       scale: {x: 0.5, y: 0.5, z: 0.5}
-    - name: UrbanApproach_Rock
-      group: 4
-      prefab: {fileID: 8197251659544710313, guid: 10b647fb3e9d1c047b75af57459c2441, type: 3}
-      position: {x: 67.4, y: 1.74, z: 0}
-      rotation: {x: 0, y: 0, z: 0}
-      scale: {x: 1, y: 1, z: 1}
-    - name: UrbanApproach_Shell
-      group: 4
-      prefab: {fileID: 172992526388715216, guid: e045befc3fd545e42be7f6cfb0b9e6b0, type: 3}
-      position: {x: 71.2, y: 1.615, z: 0}
-      rotation: {x: 0, y: 0, z: 0}
-      scale: {x: 1, y: 1, z: 1}
-    - name: UrbanApproach_Bubble
-      group: 4
-      prefab: {fileID: 8310112034366520398, guid: d3aa80e9340e1654584f6a7931ca9ced, type: 3}
-      position: {x: 76.5, y: 2.02, z: 0}
-      rotation: {x: 0, y: 0, z: 0}
-      scale: {x: 1, y: 1, z: 1}
     - name: ShoreSplash_00
       group: 2
       prefab: {fileID: 2063024121132561910, guid: e10fce67a3a0dba419dca82fa108252b, type: 3}
@@ -3970,42 +3934,6 @@ MonoBehaviour:
       position: {x: 67, y: -2.698698, z: 46}
       rotation: {x: 0, y: -25, z: 0}
       scale: {x: 1, y: 1, z: 1}
-    - name: CoastalHazard_Shell_First
-      group: 4
-      prefab: {fileID: 5094042879445602761, guid: c181bef87457be6449e67b686ff1cf9d, type: 3}
-      position: {x: 18.5, y: 1.5, z: 0}
-      rotation: {x: 0, y: 0, z: 0}
-      scale: {x: 1, y: 1, z: 1}
-    - name: CoastalHazard_Crab_First
-      group: 4
-      prefab: {fileID: 2131975214152399850, guid: 540f18cccc0155c46a9b8a6b92894e0d, type: 3}
-      position: {x: 26, y: 1.5, z: 0}
-      rotation: {x: 0, y: 0, z: 0}
-      scale: {x: 1, y: 1, z: 1}
-    - name: CoastalHazard_Shell_Combo
-      group: 4
-      prefab: {fileID: 5094042879445602761, guid: c181bef87457be6449e67b686ff1cf9d, type: 3}
-      position: {x: 38.5, y: 1.5, z: 0}
-      rotation: {x: 0, y: 0, z: 0}
-      scale: {x: 1, y: 1, z: 1}
-    - name: CoastalHazard_Bubble_Combo
-      group: 4
-      prefab: {fileID: 8310112034366520398, guid: d3aa80e9340e1654584f6a7931ca9ced, type: 3}
-      position: {x: 38.5, y: 3.85, z: 0}
-      rotation: {x: 0, y: 0, z: 0}
-      scale: {x: 1, y: 1, z: 1}
-    - name: CoastalHazard_CrumblingGround
-      group: 0
-      prefab: {fileID: 5470956287169053162, guid: a87b4a2898161584da253cfdbbad1cf2, type: 3}
-      position: {x: 46.5, y: 1.5, z: 0}
-      rotation: {x: 0, y: 0, z: 0}
-      scale: {x: 1, y: 1, z: 1}
-    - name: CoastalGround_AfterCrumble
-      group: 0
-      prefab: {fileID: 2508962085903694952, guid: ce4659250f24925428999391d39bd339, type: 3}
-      position: {x: 65, y: 1.5, z: 0}
-      rotation: {x: 0, y: 0, z: 0}
-      scale: {x: 34.800003, y: 1, z: 1}
     - name: NaturalCoast_FrontCliff_00
       group: 1
       prefab: {fileID: 6421152651668830828, guid: 718fcd865b19eba439d9476cfd269ce4, type: 3}
@@ -4057,13 +3985,13 @@ MonoBehaviour:
     - name: NaturalCoast_FrontCliff_08
       group: 1
       prefab: {fileID: 8290127011045060825, guid: dce28545059d4194a953c0c8d70802cf, type: 3}
-      position: {x: 43.5, y: 1.5, z: -1.44}
+      position: {x: 43.8, y: 1.5, z: -1.44}
       rotation: {x: 0, y: 0, z: 0}
       scale: {x: 1, y: 1, z: 1}
-    - name: NaturalCoast_FrontCliff_39
+    - name: NaturalCoast_FrontCliff_09
       group: 1
-      prefab: {fileID: 6471939565310285792, guid: 3ac511f7e8865a84f8d63973f41daa6e, type: 3}
-      position: {x: 48.85, y: 1.5, z: -1.44}
+      prefab: {fileID: 5298803730663422863, guid: f6880e680fd4bde4aab254e3a30099c0, type: 3}
+      position: {x: 47.9, y: 1.5, z: -1.44}
       rotation: {x: 0, y: 0, z: 0}
       scale: {x: 1, y: 1, z: 1}
     - name: NaturalCoast_FrontCliff_10
@@ -4149,3 +4077,7 @@ MonoBehaviour:
   flatCameraRotation: {x: 4, y: 0, z: 0}
   flatCameraSize: 5.1172223
   flatCameraFollowOffset: {x: 3.2963486, y: 2.3205516}
+  sideCameraEnabled: 0
+  sideCameraPosition: {x: 7.6131716, y: 3.8589623, z: -40}
+  sideCameraSize: 4.753864
+  sideCameraFollowOffset: {x: 3.9631715, y: 3.2969623}

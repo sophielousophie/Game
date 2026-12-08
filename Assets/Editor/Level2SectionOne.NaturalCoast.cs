@@ -331,12 +331,7 @@ internal static partial class Level2SectionOne
             float start = 8.8f + i * 4.1f;
             float end = Mathf.Min(start + 4.4f, CoastalSectionLength);
             if (start >= CoastalSectionLength) break;
-            if (start < CrumbleRight && end > CrumbleLeft)
-            {
-                if (start < CrumbleLeft) AddPiece(start, CrumbleLeft, i);
-                if (end > CrumbleRight) AddPiece(CrumbleRight, end, i + 30);
-            }
-            else AddPiece(start, end, i);
+            AddPiece(start, end, i);
         }
         void AddPiece(float start, float end, int i)
         {
@@ -347,8 +342,7 @@ internal static partial class Level2SectionOne
                 AddOriginalRock(root.transform, mesh,
                     AssetDatabase.LoadAssetAtPath<Material>($"{CliffArt}/SteppeCliff.mat"),
                     new Vector3(0, -2.9f, 0), new Vector3(end - start, 2.72f, 2.1f),
-                    Mathf.Approximately(end, CrumbleLeft) || Mathf.Approximately(start, CrumbleRight)
-                        ? 0f : new[] { -12, 17, -23, 8, 25 }[i % 5]);
+                    new[] { -12, 17, -23, 8, 25 }[i % 5]);
             });
             Add(beach, Group.Decor_Proche, $"NaturalCoast_FrontCliff_{i:00}", piece,
                 (start + end) * .5f, 1.5f, -1.44f);
@@ -491,7 +485,7 @@ internal static partial class Level2SectionOne
     {
         new Vector2(0f, .30f), new Vector2(3.8f, .30f), new Vector2(5.1f, .75f),
         new Vector2(6.6f, 1.15f), new Vector2(8.08f, 1.5f),
-        new Vector2(CrumbleLeft, 1.5f)
+        new Vector2(CoastalSectionLength, 1.5f)
     };
 
     private static float PondWalkHeight(float x)

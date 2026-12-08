@@ -41,11 +41,6 @@ internal static class Level2IntroEditor
         SerializedProperty array = serialized.FindProperty("cameras");
         array.arraySize = cameras.Length;
         for (int i = 0; i < cameras.Length; i++) array.GetArrayElementAtIndex(i).objectReferenceValue = cameras[i];
-        MonoBehaviour[] hazards = gameplay.parent.GetComponentsInChildren<MonoBehaviour>()
-            .Where(component => component is ILevel2Resettable).ToArray();
-        array = serialized.FindProperty("resetOnGameplayStart");
-        array.arraySize = hazards.Length;
-        for (int i = 0; i < hazards.Length; i++) array.GetArrayElementAtIndex(i).objectReferenceValue = hazards[i];
         foreach (string effect in new[] { "bubbles", "splash", "droplets", "foamRing", "residualDroplets" })
         {
             GameObject prefab = EffectPrefab(effect);

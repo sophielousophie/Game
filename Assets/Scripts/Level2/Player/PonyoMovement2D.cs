@@ -28,8 +28,13 @@ public sealed class PonyoMovement2D : MonoBehaviour
     private float jumpStartedTime = float.NegativeInfinity;
     private bool jumpHeld;
     private bool movementEnabled = true;
+    private bool blockedKeyboard, blockedMouse, blockedTouch;
+    private Keyboard introKeyboard;
+    private Mouse introMouse;
+    private Touchscreen introTouchscreen;
 
     public float RunSpeed => runSpeed;
+    public bool MovementEnabled => movementEnabled;
 
     private void Awake()
     {
@@ -38,12 +43,17 @@ public sealed class PonyoMovement2D : MonoBehaviour
 
     private void Update()
     {
-        bool pressed = Keyboard.current?.spaceKey.wasPressedThisFrame == true
-            || Mouse.current?.leftButton.wasPressedThisFrame == true
-            || Touchscreen.current?.primaryTouch.press.wasPressedThisFrame == true;
-        bool held = Keyboard.current?.spaceKey.isPressed == true
-            || Mouse.current?.leftButton.isPressed == true
-            || Touchscreen.current?.primaryTouch.press.isPressed == true;
+        if (!movementEnabled) return;
+        bool keyboardHeld = Keyboard.current?.spaceKey.isPressed == true;
+        bool mouseHeld = Mouse.current?.leftButton.isPressed == true;
+        bool touchHeld = Touchscreen.current?.primaryTouch.press.isPressed == true;
+        blockedKeyboard &= keyboardHeld && Keyboard.current == introKeyboard;
+        blockedMouse &= mouseHeld && Mouse.current == introMouse;
+        blockedTouch &= touchHeld && Touchscreen.current == introTouchscreen;
+        bool pressed = !blockedKeyboard && Keyboard.current?.spaceKey.wasPressedThisFrame == true
+            || !blockedMouse && Mouse.current?.leftButton.wasPressedThisFrame == true
+            || !blockedTouch && Touchscreen.current?.primaryTouch.press.wasPressedThisFrame == true;
+        bool held = !blockedKeyboard && keyboardHeld || !blockedMouse && mouseHeld || !blockedTouch && touchHeld;
 
         if (pressed)
         {
@@ -109,6 +119,28 @@ public sealed class PonyoMovement2D : MonoBehaviour
     public void SetMovementEnabled(bool enabled)
     {
         movementEnabled = enabled;
+    }
+
+    public void ResetForRespawn()
+    {
+        speedMultiplier = 1f;
+        lastGroundedTime = float.NegativeInfinity;
+        lastJumpPressedTime = float.NegativeInfinity;
+        jumpStartedTime = float.NegativeInfinity;
+        jumpHeld = false;
+        blockedKeyboard = blockedMouse = blockedTouch = false;
+    }
+
+    public void ResumeAfterIntro()
+    {
+        ResetForRespawn();
+        introKeyboard = Keyboard.current;
+        introMouse = Mouse.current;
+        introTouchscreen = Touchscreen.current;
+        blockedKeyboard = Keyboard.current?.spaceKey.isPressed == true;
+        blockedMouse = Mouse.current?.leftButton.isPressed == true;
+        blockedTouch = Touchscreen.current?.primaryTouch.press.isPressed == true;
+        movementEnabled = true;
     }
 
     public void Bounce(float verticalSpeed)

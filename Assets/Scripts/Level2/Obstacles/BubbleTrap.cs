@@ -6,7 +6,7 @@ public sealed class BubbleTrap : MonoBehaviour
     {
         if (other.TryGetComponent(out CheckpointRespawner respawner))
         {
-            respawner.Respawn();
+            respawner.Respawn(gameObject);
         }
     }
 }

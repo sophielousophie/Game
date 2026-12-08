@@ -55,7 +55,6 @@ internal static partial class Level2SectionOne
         layout.sections.Add(new Level2Layout.Section { name = "03_CoastalRoad", length = 80f });
         layout.sections.Add(new Level2Layout.Section { name = "04_FloodedVillage", length = 112f });
         CreateTerrain(beach);
-        CreateObstacles(beach);
         CreateNearDecor(beach);
         CreateWater(beach);
         AddLighthouse(beach);
@@ -63,7 +62,6 @@ internal static partial class Level2SectionOne
         ApplyBackgroundIslandPalette();
         AddSteppeCliffs(beach);
         AddRoadTransition(beach);
-        AddCoastalHazards(layout);
         ApplyNaturalCoast(layout);
         Add(beach, Group.Checkpoints, "Checkpoint_S1_End", Prefab("Checkpoint", root =>
         {
@@ -124,42 +122,6 @@ internal static partial class Level2SectionOne
             EdgeCollider2D surface = root.AddComponent<EdgeCollider2D>();
             surface.points = new[] { new Vector2(0f, -0.7f), new Vector2(8.08f, 1.5f), new Vector2(CoastalSectionLength, 1.5f) };
         });
-    }
-
-    private static void CreateObstacles(Level2Layout.Section beach)
-    {
-        Add(beach, Group.Hazards, "Rock_01_FirstJump", Obstacle("Rock_3D", "Obstacles/Rock_PLACEHOLDER", new Vector2(0.94f, 0.48f),
-            root => Model(root, Forest, "rocks-low", new Vector3(1.14f, 0.54f, 0.85f), new Vector3(0f, -0.24f, 0f), 20f)), 18f, 1.74f);
-        Add(beach, Group.Hazards, "Shell_01_PLACEHOLDER", Obstacle("Shell_3D_PLACEHOLDER", "Obstacles/Shell_PLACEHOLDER", new Vector2(0.55f, 0.23f),
-            root => Primitive(root, "Shell_PLACEHOLDER", PrimitiveType.Sphere, Vector3.zero, new Vector3(0.70f, 0.25f, 0.42f),
-                new Color(1f, 0.70f, 0.57f))), 26f, 1.615f);
-        Add(beach, Group.Hazards, "Bubble_01_PLACEHOLDER", Obstacle("Bubble_3D_PLACEHOLDER", "Obstacles/BubbleTrap_PLACEHOLDER", new Vector2(0.4f, 0.41f), root =>
-        {
-            Primitive(root, "Bubble_PLACEHOLDER", PrimitiveType.Sphere, Vector3.zero, Vector3.one * 0.5f,
-                new Color(0.27f, 0.78f, 1f, 0.53f));
-            Primitive(root, "Glint", PrimitiveType.Sphere, new Vector3(-0.095f, 0.11f, -0.215f),
-                new Vector3(0.09f, 0.055f, 0.03f), Color.white);
-        }), 34f, 2.02f);
-        Add(beach, Group.Hazards, "Puddle_01_PLACEHOLDER", Obstacle("Puddle_3D_PLACEHOLDER", "Obstacles/DeepPuddle_PLACEHOLDER", new Vector2(3.1f, 0.30f),
-            root => Primitive(root, "Puddle_PLACEHOLDER", PrimitiveType.Sphere, new Vector3(0f, -0.13f, 0f),
-                new Vector3(3.35f, 0.12f, 1.8f), new Color(0.14f, 0.42f, 0.65f))), 42f, 1.68f);
-        Add(beach, Group.Platforms, "FishWave_01_PLACEHOLDER", Obstacle("FishWave_3D_PLACEHOLDER", "Platforms/FishWave_PLACEHOLDER", new Vector2(2.65f, 0.38f), root =>
-        {
-            Primitive(root, "Wave_PLACEHOLDER", PrimitiveType.Sphere, Vector3.zero, new Vector3(2.85f, 0.42f, 1.2f),
-                new Color(0.20f, 0.77f, 0.89f));
-            Model(root, Survival, "fish", new Vector3(1.65f, 0.62f, 0.38f), new Vector3(0f, -0.27f, -0.41f), 180f,
-                MaterialFor("FishBlue", new Color(0.22f, 0.68f, 0.90f)));
-        }, root =>
-        {
-            Rigidbody2D body = root.AddComponent<Rigidbody2D>();
-            body.bodyType = RigidbodyType2D.Kinematic;
-            body.interpolation = RigidbodyInterpolation2D.Interpolate;
-            root.AddComponent<PlatformEffector2D>().useOneWay = true;
-            root.GetComponent<BoxCollider2D>().usedByEffector = true;
-            var mover = new SerializedObject(root.GetComponent<PingPongMover2D>());
-            mover.FindProperty("movement").vector2Value = new Vector2(1.25f, 0.15f);
-            mover.ApplyModifiedPropertiesWithoutUndo();
-        }), 54f, 2.05f);
     }
 
     private static void CreateNearDecor(Level2Layout.Section beach)
