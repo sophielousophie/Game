@@ -1,0 +1,4 @@
+Lighthouse on Cliff by eakka (https://sketchfab.com/simonederiu)
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+Source: https://sketchfab.com/3d-models/lighthouse-on-cliff-05b48fbb82f747c5842205521d073342
+Modified: water and base planes removed; geometry converted for Unity.

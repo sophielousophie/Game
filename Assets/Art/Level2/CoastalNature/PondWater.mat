@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: PondWater
+  m_Shader: {fileID: 4800000, guid: 00fa73898dd9866479a8cc31991510c2, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 2800000, guid: 569b5a58d46e16642b5e35d780bb5494, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ReflectionMap:
+        m_Texture: {fileID: 2800000, guid: 45b5a8cd690afdb4b9dc4453deb5b7e0, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _WaveMotion:
+        m_Texture: {fileID: 18700000, guid: 1cac48c9a7c25a94bbc1fb1a8c387b84, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Brightness: 1.12
+    - _ReflectionRotation: 115
+    - _RippleAmplitude: 0.16
+    - _RippleSpeed: 0.75
+    - _TextureStrength: 0.68
+    - _TintStrength: 0.1
+    - _WaveHeight: 0.018
+    - _WaveTileSize: 5
+    m_Colors:
+    - _FoamColor: {r: 0.78999996, g: 0.94, b: 0.91, a: 1}
+    - _ShoreBounds: {r: -1000, g: -1000, b: 0.01, a: 0.01}
+    - _TileSize: {r: 5, g: 9, b: 0, a: 0}
+    - _WaterColor: {r: 0.14999998, g: 0.62, b: 0.78, a: 1}
+    - _WaterTint: {r: 0.16, g: 0.5, b: 0.55, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

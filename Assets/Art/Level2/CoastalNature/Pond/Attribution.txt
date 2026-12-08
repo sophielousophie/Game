@@ -1,0 +1,8 @@
+{
+  "author": "SimplePolygon (https://sketchfab.com/SimplePolygon)",
+  "license": "CC-BY-ND-4.0 (http://creativecommons.org/licenses/by-nd/4.0/)",
+  "source": "https://sketchfab.com/3d-models/free-lowpoly-small-pond-asset-pack-a03ae641dc644207b0ea37edbda93e63",
+  "title": "[FREE] Lowpoly Small Pond [Asset pack]"
+}
+Source file: free_lowpoly_small_pond_asset_pack.glb
+Coordinate/format conversion, original mesh topology and palette retained.

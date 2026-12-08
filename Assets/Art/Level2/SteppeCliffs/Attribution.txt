@@ -1,0 +1,6 @@
+[FREE] Lowpoly Steppe Cliffs [Asset pack] by SimplePolygon
+https://sketchfab.com/SimplePolygon
+CC BY-ND 4.0: https://creativecommons.org/licenses/by-nd/4.0/
+Source: https://sketchfab.com/3d-models/free-lowpoly-steppe-cliffs-asset-pack-d99809be865b46019fea07c1f70ea3d5
+Original mesh topology, normals, UVs and palette retained; coordinate/format conversion for Unity.
+Vegetation is placed as separate scene objects.
